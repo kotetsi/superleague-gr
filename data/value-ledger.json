@@ -28,5 +28,15 @@
   "pm": 0.2927,
   "price": 3.8,
   "book": "B365"
+ },
+ "2026-12-07-panaitolikos-atromitos|1": {
+  "at": "2026-12-04",
+  "date": "2026-12-07",
+  "h": "Panetolikos",
+  "a": "Atromitos",
+  "pick": "1",
+  "pm": 0.3218,
+  "price": 3.5,
+  "book": "B365"
  }
 }
