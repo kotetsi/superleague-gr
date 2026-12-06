@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -116,7 +116,7 @@
      "birth": "2005-06-30",
      "height": null,
      "elwiki": "Χρήστος Αλεξίου",
-     "place": null,
+     "place": "Αθήνα",
      "clubs": [],
      "intl": false
     },
@@ -7209,7 +7209,7 @@
      "birth": "2002-12-18",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Αθήνα",
      "clubs": [],
      "intl": false
     },
@@ -7920,7 +7920,7 @@
      "birth": "2005-03-16",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Αθήνα",
      "clubs": [],
      "intl": false
     },
@@ -8336,7 +8336,7 @@
      "birth": "2005-02-08",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Αθήνα",
      "clubs": [],
      "intl": false
     },
@@ -8404,7 +8404,7 @@
      "birth": "1997-05-31",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Μυτιλήνη",
      "clubs": [],
      "intl": false
     },
@@ -11613,7 +11613,7 @@
      "birth": "2004-03-22",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Θεσσαλονίκη",
      "clubs": [
       {
        "n": "Π.Α.Ο.Κ. (ποδόσφαιρο ανδρών)",
@@ -14611,7 +14611,7 @@
      "birth": "2004-03-01",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Θεσσαλονίκη",
      "clubs": [],
      "intl": false
     },
