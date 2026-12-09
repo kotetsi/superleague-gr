@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -2522,6 +2522,37 @@
        "en": "Aris Thessaloniki F.C.",
        "from": "2025",
        "to": null,
+       "loan": false
+      }
+     ],
+     "intl": false
+    },
+    {
+     "no": "",
+     "pos": "MF",
+     "nat": "ESP",
+     "name": "Monchu",
+     "wiki": "Monchu",
+     "loan": false,
+     "q": "Q46672258",
+     "el": "Μόντσου",
+     "birth": "1999-09-13",
+     "height": 173,
+     "elwiki": "Μόντσου",
+     "place": "Πάλμα ντε Μαγιόρκα",
+     "clubs": [
+      {
+       "n": "Χιρόνα ΦΚ",
+       "en": "Girona FC",
+       "from": null,
+       "to": null,
+       "loan": false
+      },
+      {
+       "n": "Άρης Θεσσαλονίκης (ποδόσφαιρο ανδρών)",
+       "en": "Aris Thessaloniki F.C.",
+       "from": "2024",
+       "to": "2026",
        "loan": false
       }
      ],
@@ -5817,7 +5848,7 @@
      "birth": "2006-12-20",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Ελλάδα",
      "clubs": [],
      "intl": false
     },
@@ -6462,7 +6493,7 @@
      "birth": "2002-01-01",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Θεσσαλονίκη",
      "clubs": [],
      "intl": false
     },
@@ -9275,6 +9306,46 @@
      "name": "Giorgos Kozyrakis<ref name=\"GrandSportKozyrakis\"></ref>",
      "wiki": null,
      "loan": false
+    },
+    {
+     "no": "74",
+     "pos": "FW",
+     "nat": "",
+     "name": "Charalampos Antonakakis<ref name=\"GrandSportSquad0\"></ref><ref name=\"OFIOfficialSquadDec2026\"></ref>",
+     "wiki": null,
+     "loan": false
+    },
+    {
+     "no": "44",
+     "pos": "DF",
+     "nat": "",
+     "name": "Eleftherios Kontekas<ref name=\"GrandSportSquad1\"></ref><ref name=\"OFIOfficialSquadDec2026\"/>",
+     "wiki": null,
+     "loan": false
+    },
+    {
+     "no": "79",
+     "pos": "MF",
+     "nat": "",
+     "name": "Fotis Koutsoupias<ref name=\"GrandSportSquad2\"></ref><ref name=\"OFIOfficialSquadDec2026\"/>",
+     "wiki": null,
+     "loan": false
+    },
+    {
+     "no": "77",
+     "pos": "DF",
+     "nat": "",
+     "name": "Konstantinos Papadakis<ref name=\"GrandSportSquad3\"></ref><ref name=\"OFIOfficialSquadDec2026\"/>",
+     "wiki": null,
+     "loan": false
+    },
+    {
+     "no": "47",
+     "pos": "MF",
+     "nat": "",
+     "name": "Athanasios Asmarianakis<ref name=\"GrandSportSquadAsmar\"></ref><ref name=\"OFIOfficialSquadDec2026\"/>",
+     "wiki": null,
+     "loan": false
     }
    ]
   },
@@ -10093,7 +10164,7 @@
      "birth": "2005-01-04",
      "height": 180,
      "elwiki": null,
-     "place": null,
+     "place": "Αθήνα",
      "clubs": [
       {
        "n": "Ολυμπιακός Σ.Φ.Π. (ποδόσφαιρο ανδρών)",
