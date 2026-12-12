@@ -38,5 +38,25 @@
   "pm": 0.3218,
   "price": 3.5,
   "book": "B365"
+ },
+ "2026-12-13-paok-panathinaikos|1": {
+  "at": "2026-12-12",
+  "date": "2026-12-13",
+  "h": "PAOK",
+  "a": "Panathinaikos",
+  "pick": "1",
+  "pm": 0.3977,
+  "price": 2.87,
+  "book": "B365"
+ },
+ "2026-12-12-iraklis-aris|1": {
+  "at": "2026-12-12",
+  "date": "2026-12-12",
+  "h": "Iraklis",
+  "a": "Aris",
+  "pick": "1",
+  "pm": 0.317,
+  "price": 3.5,
+  "book": "B365"
  }
 }

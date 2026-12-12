@@ -178,5 +178,68 @@
   "a": "Atromitos",
   "pick": "2",
   "score": "0-1"
+ },
+ "2026-12-12-kalamata-panaitolikos": {
+  "r": 14,
+  "date": "2026-12-12",
+  "time": "17:00",
+  "h": "Kalamata",
+  "a": "Panetolikos",
+  "pick": "1",
+  "score": "1-0"
+ },
+ "2026-12-12-iraklis-aris": {
+  "r": 14,
+  "date": "2026-12-12",
+  "time": "17:30",
+  "h": "Iraklis",
+  "a": "Aris",
+  "pick": "2",
+  "score": "0-1"
+ },
+ "2026-12-12-levadeiakos-asteras-tripolis": {
+  "r": 14,
+  "date": "2026-12-12",
+  "time": "18:30",
+  "h": "Levadeiakos",
+  "a": "Asteras Tripolis",
+  "pick": "1",
+  "score": "1-0"
+ },
+ "2026-12-13-atromitos-olympiakos": {
+  "r": 14,
+  "date": "2026-12-13",
+  "time": "17:00",
+  "h": "Atromitos",
+  "a": "Olympiakos",
+  "pick": "2",
+  "score": "0-1"
+ },
+ "2026-12-13-aek-volos": {
+  "r": 14,
+  "date": "2026-12-13",
+  "time": "19:00",
+  "h": "AEK",
+  "a": "Volos NFC",
+  "pick": "1",
+  "score": "2-0"
+ },
+ "2026-12-13-paok-panathinaikos": {
+  "r": 14,
+  "date": "2026-12-13",
+  "time": "19:30",
+  "h": "PAOK",
+  "a": "Panathinaikos",
+  "pick": "2",
+  "score": "1-1"
+ },
+ "2026-12-14-kifisia-ofi": {
+  "r": 14,
+  "date": "2026-12-14",
+  "time": "19:00",
+  "h": "Kifisia",
+  "a": "OFI Crete",
+  "pick": "1",
+  "score": "1-0"
  }
 }
