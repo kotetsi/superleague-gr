@@ -286,5 +286,23 @@
   "a": "AEK",
   "pick": "2",
   "score": "0-1"
+ },
+ "2026-12-19-asteras-tripolis-paok": {
+  "r": 15,
+  "date": "2026-12-19",
+  "time": "19:30",
+  "h": "Asteras Tripolis",
+  "a": "PAOK",
+  "pick": "2",
+  "score": "0-1"
+ },
+ "2026-12-19-volos-levadeiakos": {
+  "r": 15,
+  "date": "2026-12-19",
+  "time": "17:00",
+  "h": "Volos NFC",
+  "a": "Levadeiakos",
+  "pick": "2",
+  "score": "0-1"
  }
 }

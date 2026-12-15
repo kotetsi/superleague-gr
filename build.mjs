@@ -343,9 +343,16 @@ for (const x of ALLM) {
   else clusters.push({ items: [x], teams: new Set([x.m.h, x.m.a]), last: x.m.date });
 }
 const ROUNDS = []; const ROUND_OF = {};
-for (const c of clusters) {
-  if (c.items.length >= Math.max(3, Math.floor(TEAMS.length / 2) - 3) || !ROUNDS.length) ROUNDS.push({ n: ROUNDS.length + 1, items: [...c.items], extra: [] });
-  else ROUNDS.at(-1).extra.push(...c.items);
+const BIG = c => c.items.length >= Math.max(3, Math.floor(TEAMS.length / 2) - 3);
+for (let ci = 0; ci < clusters.length; ci++) {
+  const c = clusters[ci];
+  if (BIG(c) || !ROUNDS.length) { ROUNDS.push({ n: ROUNDS.length + 1, items: [...c.items], extra: [] }); continue; }
+  // μικρή ομάδα αγώνων: κάθε αγώνας πάει στην πλησιέστερη χρονικά αγωνιστική (προηγούμενη ή επόμενη)
+  const nxt = clusters.slice(ci + 1).find(BIG);
+  for (const x of c.items) {
+    const dPrev = dObj(x.m.date) - dObj(ROUNDS.at(-1).items.at(-1).m.date), dNext = nxt ? dObj(nxt.items[0].m.date) - dObj(x.m.date) : Infinity;
+    if (dNext < dPrev && !nxt.teams.has(x.m.h) && !nxt.teams.has(x.m.a)) { nxt.items.unshift(x); nxt.teams.add(x.m.h); nxt.teams.add(x.m.a); } else ROUNDS.at(-1).extra.push(x);
+  }
 }
 for (const R of ROUNDS) { for (const x of [...R.items, ...R.extra]) ROUND_OF[mkey(x.m)] = R.n; R.first = R.items[0].m.date; R.last = R.items.at(-1).m.date; R.done = R.items.every(x => x.played); }
 const curRound = ROUNDS.find(R => !R.done) || ROUNDS.at(-1);
