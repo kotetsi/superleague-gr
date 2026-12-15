@@ -3,8 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # κάθε μέρα 08:20 και 15:20 UTC (κίνηση αποδόσεων, live αποτελέσματα, Telegram)
-    - cron: '20 8,15 * * *'
+    # κάθε μέρα 4 φορές (κίνηση αποδόσεων, αποτελέσματα, Telegram)
+    - cron: '20 8,13,17,21 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -36,6 +36,11 @@ jobs:
         env:
           SHOP_FEED_URL: ${{ vars.SHOP_FEED_URL }}
         run: node scripts/fetch-shop.mjs
+        continue-on-error: true
+      - name: Αποδόσεις Pinnacle (The Odds API)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node scripts/fetch-oddsapi.mjs
         continue-on-error: true
       - name: Τεστ
         run: node --test test/*.test.mjs
