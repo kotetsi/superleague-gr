@@ -241,5 +241,50 @@
   "a": "OFI Crete",
   "pick": "1",
   "score": "1-0"
+ },
+ "2026-12-19-kifisia-atromitos": {
+  "r": 15,
+  "date": "2026-12-19",
+  "time": "20:00",
+  "h": "Kifisia",
+  "a": "Atromitos",
+  "pick": "1",
+  "score": "1-0"
+ },
+ "2026-12-20-olympiakos-panaitolikos": {
+  "r": 15,
+  "date": "2026-12-20",
+  "time": "17:00",
+  "h": "Olympiakos",
+  "a": "Panetolikos",
+  "pick": "1",
+  "score": "2-0"
+ },
+ "2026-12-20-panathinaikos-iraklis": {
+  "r": 15,
+  "date": "2026-12-20",
+  "time": "17:30",
+  "h": "Panathinaikos",
+  "a": "Iraklis",
+  "pick": "1",
+  "score": "2-0"
+ },
+ "2026-12-20-ofi-kalamata": {
+  "r": 15,
+  "date": "2026-12-20",
+  "time": "18:30",
+  "h": "OFI Crete",
+  "a": "Kalamata",
+  "pick": "1",
+  "score": "1-0"
+ },
+ "2026-12-20-aris-aek": {
+  "r": 15,
+  "date": "2026-12-20",
+  "time": "19:30",
+  "h": "Aris",
+  "a": "AEK",
+  "pick": "2",
+  "score": "0-1"
  }
 }
