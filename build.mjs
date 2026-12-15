@@ -52,10 +52,10 @@ const M = [...await loadSeason(prevCode), ...await loadSeason(cur)];
 const CUR = M.filter(m => m.s === cur), PREV = M.filter(m => m.s === prevCode);
 const fixRows = parseCSV(await fs.readFile('data/fixtures.csv', 'utf8').catch(() => 'Div\n'));
 const F = fit(M, TODAY);
-
-// ---------- γεγονότα αγώνων (ESPN): λεπτά γκολ, σκόρερ, κάρτες
 const ESPN = JSON.parse(await fs.readFile('data/espn.json', 'utf8').catch(() => '{"days":{}}'));
 const athDate = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' });
+
+// ---------- γεγονότα αγώνων (ESPN): λεπτά γκολ, σκόρερ, κάρτες
 const EVK = {};
 for (const e of Object.values(ESPN.days || {}).flat()) if (e.st === 'post') EVK[`${athDate(e.t)}|${e.h}|${e.a}`] = e;
 // Αγώνες που έχουν τελειώσει στην ESPN αλλά δεν έχουν μπει ακόμα στο football-data: προσωρινά από την ESPN (χωρίς σουτ/κόρνερ).
@@ -101,7 +101,19 @@ const FIX = fixRows.filter(r => r.HomeTeam).map(r => {
   f.p = f.mkt ?? [f.pred.h, f.pred.d, f.pred.a];
   f.o25 = f.mo ?? f.pred.o25;
   return f;
-}).filter(f => f.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+}).filter(f => f.date >= TODAY);
+// επόμενοι αγώνες που έχει η ESPN αλλά όχι ακόμα το football-data (με αποδόσεις DraftKings, αν υπάρχουν)
+for (const e of Object.values(ESPN.days || {}).flat()) {
+  if (e.st !== 'pre' || athDate(e.t) < TODAY || FIX.some(f => f.h === e.h && f.a === e.a) || CUR.some(m => m.h === e.h && m.a === e.a)) continue;
+  const f = { date: athDate(e.t), time: new Date(e.t).toLocaleTimeString('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', minute: '2-digit' }), h: e.h, a: e.a, espn: true };
+  const dk = e.dk?.cur || e.dk?.open;
+  f.odds = dk || null; f.o = dk ? { open: { DK: dk }, close: {}, ouO: {}, ouC: {}, avgO: dk } : null;
+  f.mkt = dk ? devig(...dk) : null;
+  f.mo = e.dk?.ou && e.dk.ou[0] === 2.5 && e.dk.ou[1] && e.dk.ou[2] ? devig(e.dk.ou[1], e.dk.ou[2])[0] : null;
+  f.pred = predict(F, f.h, f.a); f.p = f.mkt ?? [f.pred.h, f.pred.d, f.pred.a]; f.o25 = f.mo ?? f.pred.o25;
+  f.dk = e.dk; FIX.push(f);
+}
+FIX.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 
 // ---------- στατιστικά
 function teamStats(t, L) {
@@ -288,6 +300,7 @@ for (const k of Object.keys(SNAP)) if (k.slice(0, 10) < new Date(Date.now() - 30
 await fs.writeFile(SNAPF, JSON.stringify(SNAP));
 const moveOf = f => { const all = (SNAP[mkey(f)] || []).filter(x => new Date(x.t + 'Z').getTime() < kickAt(f));
   for (const [fld, name] of [['pin', 'Pinnacle'], ['bfe', 'Betfair Exchange']]) { const L = all.filter(x => x[fld]); if (L.length < 2) continue; const a = devig(...L[0][fld]), b = devig(...L.at(-1)[fld]); return { mv: [0, 1, 2].map(i => b[i] - a[i]), from: { t: L[0].t, bfe: L[0][fld] }, to: { t: L.at(-1).t, bfe: L.at(-1)[fld] }, src: name }; }
+  if (f.dk?.open && f.dk?.cur && f.dk.open.join() !== f.dk.cur.join()) { const a = devig(...f.dk.open), b = devig(...f.dk.cur); return { mv: [0, 1, 2].map(i => b[i] - a[i]), from: { t: 'άνοιγμα', bfe: f.dk.open }, to: { t: 'τώρα', bfe: f.dk.cur }, src: 'DraftKings' }; }
   return null; };
 const mvTag = mv => (mv == null ? '<span class="mvt n">χωρίς κίνηση ακόμα</span>' : mv > MOVE_TH ? '<span class="mvt up">▲ τα χρήματα πάνε εδώ</span>' : mv < -MOVE_TH ? '<span class="mvt dn">▼ τα χρήματα πάνε αλλού</span>' : '<span class="mvt n">σταθερή</span>');
 
@@ -580,7 +593,7 @@ for (const f of FIX) {
 <section class="band"><div class="wrap duo"><div><p class="prose">${f.p[0] === f.p[2] ? 'Χωρίς φαβορί.' : `Φαβορί: ${esc(fav)} (${pc(Math.max(f.p[0], f.p[2]))}).`} Ισοπαλία: ${pc(f.p[1])}. Η αγορά δίνει over 2,5 ${pc(f.o25)} και το μοντέλο ${pc(f.pred.o25)}, με ${f1(f.pred.lam + f.pred.mu)} αναμενόμενα γκολ. Το πιθανότερο ακριβές σκορ (${f.pred.top[0][0]}) έχει μόνο ${pc(f.pred.top[0][1])}: επειδή τα σκορ με 3+ γκολ είναι πολλά και το καθένα σπάνιο, το πιθανότερο ακριβές σκορ είναι σχεδόν πάντα χαμηλό, ακόμα κι όταν το over είναι πιθανότερο.</p>
 ${cmp.length ? `<h2>Σύγκριση σεζόν</h2><div class="cmp" style="font-weight:600"><span></span><span style="text-align:right">${esc(nh)}</span><span></span><span>${esc(na)}</span><span></span></div>${cmp.map(([l, x, y, d]) => { const mx = Math.max(x, y) || 1; return `<div class="cmp"><span class="n1">${fmt(x, d)}</span><span class="bl"><i style="width:${(100 * x / mx).toFixed(0)}%"></i></span><span class="lb">${l}</span><span class="br"><i style="width:${(100 * y / mx).toFixed(0)}%"></i></span><span>${fmt(y, d)}</span></div>`; }).join('')}
 <h3>Φόρμα</h3><p>${tlink(f.h)} ${formHtml(A.games.slice(0, 5).map(g => g.r))}</p><p>${tlink(f.a)} ${formHtml(B.games.slice(0, 5).map(g => g.r))}</p>` : ''}</div>
-<div>${TIPS.filter(t => t.f === f).length ? `<h2>Tip</h2>${TIPS.filter(t => t.f === f).map(tipCard).join('')}<p><a href="${U('tipsters/')}">Όλα τα tips →</a></p>` : ''}<h2>Αποδόσεις και πιθανότητες</h2>${f.odds ? `<div class="scroll"><table><thead><tr><th class="l"></th><th>1</th><th>X</th><th>2</th></tr></thead><tbody><tr><td class="l">Μέση απόδοση</td>${f.odds.map(o => `<td>${o.toFixed(2)}</td>`).join('')}</tr><tr><td class="l"><b>Αγορά χωρίς γκανιότα</b></td>${f.mkt.map(p => `<td><b>${pc(p)}</b></td>`).join('')}</tr><tr><td class="l">Μοντέλο γκολ</td>${[f.pred.h, f.pred.d, f.pred.a].map(p => `<td>${pc(p)}</td>`).join('')}</tr></tbody></table></div>${(() => { const mo = moveOf(f); return mo ? `<p class="mvline"><b>Κίνηση στην ${mo.src}</b> (${mo.from.t.slice(8, 10)}/${mo.from.t.slice(5, 7)} → ${mo.to.t.slice(8, 10)}/${mo.to.t.slice(5, 7)}): ${[0, 1, 2].map(i => `${'1X2'[i]} ${mo.from.bfe[i].toFixed(2)} → <b>${mo.to.bfe[i].toFixed(2)}</b> ${mvTag(mo.mv[i])}`).join(' · ')}</p>` : (f.o?.bfeO ? `<p class="note">Betfair Exchange τώρα: ${f.o.bfeO.map((x, i) => '1X2'[i] + ' ' + x.toFixed(2)).join(' · ')}. Η κίνηση θα φανεί στην επόμενη ενημέρωση.</p>` : ''); })()}<p class="note">Σε έλεγχο 1.727 αγώνων (2018–2026) η αγορά ήταν πιο ακριβής από το μοντέλο, γι' αυτό τα ποσοστά της σελίδας είναι της αγοράς. Όπου το μοντέλο διαφωνεί πολύ, αξίζει να ψάξεις απουσίες και νέα.</p>` : '<p class="note">Δεν υπάρχουν ακόμα αποδόσεις· τα ποσοστά είναι του μοντέλου.</p>'}
+<div>${TIPS.filter(t => t.f === f).length ? `<h2>Tip</h2>${TIPS.filter(t => t.f === f).map(tipCard).join('')}<p><a href="${U('tipsters/')}">Όλα τα tips →</a></p>` : ''}<h2>Αποδόσεις και πιθανότητες</h2>${f.odds ? `<div class="scroll"><table><thead><tr><th class="l"></th><th>1</th><th>X</th><th>2</th></tr></thead><tbody><tr><td class="l">${f.espn ? 'Απόδοση DraftKings' : 'Μέση απόδοση'}</td>${f.odds.map(o => `<td>${o.toFixed(2)}</td>`).join('')}</tr><tr><td class="l"><b>Αγορά χωρίς γκανιότα</b></td>${f.mkt.map(p => `<td><b>${pc(p)}</b></td>`).join('')}</tr><tr><td class="l">Μοντέλο γκολ</td>${[f.pred.h, f.pred.d, f.pred.a].map(p => `<td>${pc(p)}</td>`).join('')}</tr></tbody></table></div>${(() => { const mo = moveOf(f); return mo ? `<p class="mvline"><b>Κίνηση στην ${mo.src}</b> (${mo.from.t.length > 10 ? mo.from.t.slice(8, 10) + '/' + mo.from.t.slice(5, 7) : mo.from.t} → ${mo.to.t.length > 10 ? mo.to.t.slice(8, 10) + '/' + mo.to.t.slice(5, 7) : mo.to.t}): ${[0, 1, 2].map(i => `${'1X2'[i]} ${mo.from.bfe[i].toFixed(2)} → <b>${mo.to.bfe[i].toFixed(2)}</b> ${mvTag(mo.mv[i])}`).join(' · ')}</p>` : (f.o?.bfeO ? `<p class="note">Betfair Exchange τώρα: ${f.o.bfeO.map((x, i) => '1X2'[i] + ' ' + x.toFixed(2)).join(' · ')}. Η κίνηση θα φανεί στην επόμενη ενημέρωση.</p>` : ''); })()}<p class="note">Σε έλεγχο 1.727 αγώνων (2018–2026) η αγορά ήταν πιο ακριβής από το μοντέλο, γι' αυτό τα ποσοστά της σελίδας είναι της αγοράς. Όπου το μοντέλο διαφωνεί πολύ, αξίζει να ψάξεις απουσίες και νέα.</p>` : '<p class="note">Δεν υπάρχουν ακόμα αποδόσεις· τα ποσοστά είναι του μοντέλου.</p>'}
 <h3>Τελευταίες μεταξύ τους</h3>${h2hHtml(f.h, f.a)}${h2hLink(f.h, f.a)}</div></div></section>`,
   });
 }

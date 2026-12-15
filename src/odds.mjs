@@ -1,5 +1,5 @@
 // Αποδόσεις από τα CSV του football-data: ανά εταιρεία, πριν (άνοιγμα) και κλείσιμο.
-export const BOOKS = { B365: 'bet365', BW: 'bwin', PP: 'Paddy Power', BV: 'BetVictor', BFD: 'Betfred', SKB: 'Sky Bet' };
+export const BOOKS = { DK: 'DraftKings', B365: 'bet365', BW: 'bwin', PP: 'Paddy Power', BV: 'BetVictor', BFD: 'Betfred', SKB: 'Sky Bet' };
 const n = v => (v === '' || v == null || !(+v > 1) ? null : +v);
 const tri = (r, p, c = '') => { const o = ['H', 'D', 'A'].map(x => n(r[p + c + x])); return o.every(Boolean) ? o : null; };
 /** { open: {book:[h,d,a]}, close: {...}, avgO, avgC, maxO, maxC, ouO:{book:[o,u]}, ouC, ah:{line, ...} } */

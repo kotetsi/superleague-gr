@@ -14,10 +14,16 @@ export const simplify = e => {
   const side = id => (String(id) === String(H.team.id) ? 'h' : 'a');
   const min = d => { const m = String(d || '').match(/(\d+)'?(?:\+(\d+))?/); return m ? [+m[1], +(m[2] || 0)] : [null, 0]; };
   const ev = (c.details || []).map(d => { const [m, x] = min(d.clock?.displayValue); return { m, x, side: side(d.team?.id), p: d.athletesInvolved?.[0]?.displayName || null, k: d.scoringPlay ? (d.ownGoal ? 'og' : d.penaltyKick ? 'pen' : 'g') : d.redCard ? 'r' : d.yellowCard ? 'y' : null }; }).filter(d => d.k);
-  return { id: e.id, t: e.date, h: espnTeam(H.team.id, H.team.displayName), a: espnTeam(A.team.id, A.team.displayName), hs: +H.score, as: +A.score, st: e.status?.type?.state, ev };
+  // αποδόσεις DraftKings (άνοιγμα και τρέχουσα) που δίνει η ESPN για τους επόμενους αγώνες
+  const ml = c.odds?.find(o => o?.moneyline)?.moneyline, us = v => { const n = +String(v).replace('+', ''); return !n ? null : n > 0 ? +(1 + n / 100).toFixed(3) : +(1 + 100 / -n).toFixed(3); };
+  const tri = k => { const v = ['home', 'draw', 'away'].map(x => us(ml?.[x]?.[k]?.odds)); return v.every(x => x > 1) ? v : null; };
+  const tot = c.odds?.find(o => o?.total)?.total, ouLine = c.odds?.find(o => o?.overUnder)?.overUnder;
+  const dk = ml ? { open: tri('open'), cur: tri('close'), ou: ouLine && tot ? [ouLine, us(tot.over?.close?.odds), us(tot.under?.close?.odds)] : null } : null;
+  return { id: e.id, t: e.date, dk, h: espnTeam(H.team.id, H.team.displayName), a: espnTeam(A.team.id, A.team.displayName), hs: +H.score, as: +A.score, st: e.status?.type?.state, ev };
 };
 let n = 0, fail = 0;
-for (let d = new Date(start); d <= today; d.setUTCDate(d.getUTCDate() + 1)) {
+const until = new Date(today.getTime() + 10 * 864e5);
+for (let d = new Date(start); d <= until; d.setUTCDate(d.getUTCDate() + 1)) {
   const k = ymd(d), age = (today - d) / 864e5;
   if (days[k] && age > 4 && days[k].every(e => e.st === 'post')) continue;
   try {
