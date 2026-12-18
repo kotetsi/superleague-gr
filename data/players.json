@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-18",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -1038,6 +1038,22 @@
       }
      ],
      "intl": false
+    },
+    {
+     "no": "57",
+     "pos": "DF",
+     "nat": "GRE",
+     "name": "Spyros Christakopoulos",
+     "wiki": null,
+     "loan": false
+    },
+    {
+     "no": "76",
+     "pos": "FW",
+     "nat": "GRE",
+     "name": "Argyris Argyriou",
+     "wiki": null,
+     "loan": false
     },
     {
      "no": "80",
@@ -5790,10 +5806,32 @@
      "q": "Q130542525",
      "el": null,
      "birth": "2006-11-23",
-     "height": null,
+     "height": 175,
      "elwiki": null,
      "place": "La Orotava",
-     "clubs": [],
+     "clubs": [
+      {
+       "n": "ΚΝ Τενερίφη Β",
+       "en": "CD Tenerife B",
+       "from": "2024",
+       "to": "2024",
+       "loan": false
+      },
+      {
+       "n": "ΚΝ Τενερίφε",
+       "en": "C.D. Tenerife",
+       "from": "2024",
+       "to": "2025",
+       "loan": false
+      },
+      {
+       "n": "ΚΝ Μιραντές",
+       "en": "CD Mirandés",
+       "from": "2025",
+       "to": "2026",
+       "loan": false
+      }
+     ],
      "intl": false
     },
     {
