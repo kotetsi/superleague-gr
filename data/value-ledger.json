@@ -68,5 +68,15 @@
   "pm": 0.34,
   "price": 3.1,
   "book": "B365"
+ },
+ "2026-12-23-olympiakos-aek|X": {
+  "at": "2026-12-20",
+  "date": "2026-12-23",
+  "h": "Olympiakos",
+  "a": "AEK",
+  "pick": "X",
+  "pm": 0.2918,
+  "price": 3.6,
+  "book": "DK"
  }
 }
