@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -8468,13 +8468,56 @@
      "name": "Anastasios Chatzigiovanis",
      "wiki": "Anastasios Chatzigiovanis",
      "loan": false,
-     "q": "Q140224155",
-     "el": null,
+     "q": "Q28474392",
+     "el": "Τάσος Χατζηγιοβάνης",
      "birth": "1997-05-31",
-     "height": null,
-     "elwiki": null,
+     "height": 175,
+     "elwiki": "Τάσος Χατζηγιοβάνης",
      "place": "Μυτιλήνη",
-     "clubs": [],
+     "clubs": [
+      {
+       "n": "Παναθηναϊκός",
+       "en": "Panathinaikos F.C.",
+       "from": "2016",
+       "to": "2022",
+       "loan": false
+      },
+      {
+       "n": "ΜΚΕ Ανκαραγκιουτσού",
+       "en": "MKE Ankaragücü",
+       "from": "2022",
+       "to": "2024",
+       "loan": false
+      },
+      {
+       "n": "Έγιουπσπορ",
+       "en": "Eyüpspor",
+       "from": "2024",
+       "to": "2025",
+       "loan": false
+      },
+      {
+       "n": "Ομόνοια Λευκωσίας",
+       "en": "AC Omonia",
+       "from": "2025",
+       "to": "2026",
+       "loan": false
+      },
+      {
+       "n": "Ο.Φ.Η. (ποδόσφαιρο ανδρών)",
+       "en": "OFI Crete F.C.",
+       "from": "2026",
+       "to": null,
+       "loan": false
+      },
+      {
+       "n": "Αθλητικός Γυμναστικός Σύλλογος Αστέρας Τρίπολης",
+       "en": "Asteras Tripoli F.C.",
+       "from": "2025",
+       "to": "2025",
+       "loan": true
+      }
+     ],
      "intl": false
     },
     {
