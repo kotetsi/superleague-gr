@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-27",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -8882,7 +8882,6 @@
       },
       {
        "n": "Άρκα Γκντίνια",
-       "en": "Arka Gdynia",
        "from": "2018",
        "to": "2018",
        "loan": false
@@ -11695,7 +11694,7 @@
      "el": null,
      "birth": "1996-01-23",
      "height": 190,
-     "elwiki": null,
+     "elwiki": "Σερίφ Εντιάι",
      "place": "Ντακάρ",
      "clubs": [
       {
@@ -13855,7 +13854,7 @@
      "birth": "2004-06-03",
      "height": null,
      "elwiki": null,
-     "place": null,
+     "place": "Ελλάδα",
      "clubs": [],
      "intl": false
     },
