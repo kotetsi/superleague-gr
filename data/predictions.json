@@ -304,5 +304,41 @@
   "a": "Levadeiakos",
   "pick": "2",
   "score": "0-1"
+ },
+ "2027-01-09-levadeiakos-ofi": {
+  "r": 16,
+  "date": "2027-01-09",
+  "time": "17:00",
+  "h": "Levadeiakos",
+  "a": "OFI Crete",
+  "pick": "1",
+  "score": "1-0"
+ },
+ "2027-01-09-aek-atromitos": {
+  "r": 16,
+  "date": "2027-01-09",
+  "time": "19:00",
+  "h": "AEK",
+  "a": "Atromitos",
+  "pick": "1",
+  "score": "2-0"
+ },
+ "2027-01-09-kalamata-olympiakos": {
+  "r": 16,
+  "date": "2027-01-09",
+  "time": "19:30",
+  "h": "Kalamata",
+  "a": "Olympiakos",
+  "pick": "2",
+  "score": "0-2"
+ },
+ "2027-01-09-iraklis-volos": {
+  "r": 16,
+  "date": "2027-01-09",
+  "time": "20:00",
+  "h": "Iraklis",
+  "a": "Volos NFC",
+  "pick": "1",
+  "score": "1-0"
  }
 }

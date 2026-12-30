@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -1024,7 +1024,7 @@
      "loan": false,
      "q": "Q108332550",
      "el": "Φιλίπε Ρέλβας",
-     "birth": "1999-01-01",
+     "birth": "1999-09-20",
      "height": 192,
      "elwiki": "Φιλίπε Ρέλβας",
      "place": "Εσπίνιο",
@@ -3514,7 +3514,7 @@
      "loan": true,
      "q": "Q125499021",
      "el": null,
-     "birth": "2002-01-01",
+     "birth": "2002-03-18",
      "height": null,
      "elwiki": null,
      "place": "Κόρδοβα",
@@ -5915,58 +5915,6 @@
      "intl": false
     },
     {
-     "no": "10",
-     "pos": "MF",
-     "nat": "ISL",
-     "name": "Arnór Sigurðsson",
-     "wiki": "Arnór Sigurðsson",
-     "loan": false,
-     "q": "Q47067187",
-     "el": null,
-     "birth": "1999-05-15",
-     "height": 177,
-     "elwiki": null,
-     "place": "Άκρανες",
-     "clubs": [
-      {
-       "n": "ΤΣΣΚΑ Μόσχας",
-       "en": "PFC CSKA Moscow",
-       "from": null,
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "IFK Norrköping FK",
-       "en": "IFK Norrköping FK",
-       "from": null,
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "IF Sylvia",
-       "en": "IF Sylvia",
-       "from": null,
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "Μάλμε ΦΦ",
-       "en": "Malmö FF",
-       "from": null,
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "Π.Σ. Καλαμάτα",
-       "en": "Kalamata F.C.",
-       "from": "2026",
-       "to": null,
-       "loan": false
-      }
-     ],
-     "intl": false
-    },
-    {
      "no": "11",
      "pos": "MF",
      "nat": "EQG",
@@ -6131,7 +6079,7 @@
      "el": "Αχμάντ Μέντες Μορέιρα",
      "birth": "1995-06-27",
      "height": 177,
-     "elwiki": null,
+     "elwiki": "Αχμάντ Μέντες Μορέιρα",
      "place": "Σχιντάμ",
      "clubs": [
       {
@@ -6528,7 +6476,7 @@
      "loan": false,
      "q": "Q127414368",
      "el": null,
-     "birth": "2002-01-01",
+     "birth": "2002-09-29",
      "height": null,
      "elwiki": null,
      "place": "Θεσσαλονίκη",
@@ -6709,7 +6657,7 @@
      "loan": false,
      "q": "Q109500276",
      "el": null,
-     "birth": "2002-01-01",
+     "birth": "2002-08-08",
      "height": null,
      "elwiki": null,
      "place": "Θεσσαλονίκη",
@@ -8137,7 +8085,7 @@
      "birth": "1992-11-03",
      "height": 177,
      "elwiki": null,
-     "place": "Βατερό Κοζάνης",
+     "place": "Βατερό",
      "clubs": [
       {
        "n": "Απόλλων Καλαμαριάς (ποδόσφαιρο)",
@@ -13387,7 +13335,7 @@
      "birth": "2001-02-28",
      "height": 186,
      "elwiki": null,
-     "place": "Ολυμπιάδα Κοζάνης",
+     "place": "Ολυμπιάδα",
      "clubs": [
       {
        "n": "Α.Ο. Ξάνθη",
@@ -14044,93 +13992,6 @@
      "intl": false
     },
     {
-     "no": "5",
-     "pos": "MF",
-     "nat": "FRA",
-     "name": "Rémy Cabella",
-     "wiki": "Rémy Cabella",
-     "loan": false,
-     "q": "Q716134",
-     "el": "Ρεμί Καμπελά",
-     "birth": "1990-03-08",
-     "height": 171,
-     "elwiki": "Ρεμί Καμπελά",
-     "place": "Αιάκειο",
-     "clubs": [
-      {
-       "n": "Μονπελιέ ΣΚ",
-       "en": "Montpellier Hérault Sport Club",
-       "from": "2010",
-       "to": "2014",
-       "loan": false
-      },
-      {
-       "n": "ΑΚ Αρλ-Αβινιόν",
-       "en": "AC Arles",
-       "from": "2010",
-       "to": "2011",
-       "loan": true
-      },
-      {
-       "n": "Νιούκασλ Γιουνάιτεντ",
-       "en": "Newcastle United F.C.",
-       "from": "2014",
-       "to": "2016",
-       "loan": false
-      },
-      {
-       "n": "Ολεμπίκ ντε Μαρσέιγ",
-       "en": "Olympique de Marseille",
-       "from": "2015",
-       "to": null,
-       "loan": true
-      },
-      {
-       "n": "ΑΣ Σαιντ-Ετιέν",
-       "en": "AS Saint-Étienne",
-       "from": null,
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "ΦΚ Κρασνοντάρ",
-       "en": "FC Krasnodar",
-       "from": "2019",
-       "to": "2022",
-       "loan": false
-      },
-      {
-       "n": "Ολυμπιακός Σ.Φ.Π. (ποδόσφαιρο ανδρών)",
-       "en": "Olympiacos F.C.",
-       "from": "2025",
-       "to": "2026",
-       "loan": false
-      },
-      {
-       "n": "Λιλ ΟΣΚ",
-       "en": "Lille OSC",
-       "from": "2022",
-       "to": "2025",
-       "loan": false
-      },
-      {
-       "n": "Ναντ ΦΚ",
-       "en": "FC Nantes",
-       "from": "2026",
-       "to": "2026",
-       "loan": true
-      },
-      {
-       "n": "Ν.Π.Σ. Βόλος",
-       "en": "Volos N.F.C.",
-       "from": "2026",
-       "to": null,
-       "loan": false
-      }
-     ],
-     "intl": true
-    },
-    {
      "no": "7",
      "pos": "MF",
      "nat": "GRE",
@@ -14559,72 +14420,6 @@
      "name": "Alexandros Garavelas",
      "wiki": null,
      "loan": false
-    },
-    {
-     "no": "37",
-     "pos": "DF",
-     "nat": "MAR",
-     "name": "Hamza Mendyl",
-     "wiki": "Hamza Mendyl",
-     "loan": false,
-     "q": "Q27174724",
-     "el": "Χαμζά Μεντίλ",
-     "birth": "1997-10-21",
-     "height": 179,
-     "elwiki": "Χαμζά Μεντίλ",
-     "place": "Καζαμπλάνκα",
-     "clubs": [
-      {
-       "n": "Λιλ ΟΣΚ",
-       "en": "Lille OSC",
-       "from": "2017",
-       "to": "2018",
-       "loan": false
-      },
-      {
-       "n": "ΦΚ Σάλκε 04",
-       "en": "Schalke 04",
-       "from": "2018",
-       "to": "2022",
-       "loan": false
-      },
-      {
-       "n": "Ντιζόν ΦΚΟ",
-       "en": "Dijon FCO",
-       "from": "2019",
-       "to": "2020",
-       "loan": true
-      },
-      {
-       "n": "Άρης Θεσσαλονίκης (ποδόσφαιρο ανδρών)",
-       "en": "Aris Thessaloniki F.C.",
-       "from": "2025",
-       "to": "2026",
-       "loan": false
-      },
-      {
-       "n": "Ν.Π.Σ. Βόλος",
-       "en": "Volos N.F.C.",
-       "from": "2026",
-       "to": null,
-       "loan": false
-      },
-      {
-       "n": "Γκαζιαντέπ Φ.Κ.",
-       "en": "Gaziantep F.K.",
-       "from": "2021",
-       "to": "2022",
-       "loan": true
-      },
-      {
-       "n": "Όουντ Χέβερλι Λέουβεν",
-       "en": "Oud-Heverlee Leuven",
-       "from": "2022",
-       "to": "2025",
-       "loan": false
-      }
-     ],
-     "intl": true
     },
     {
      "no": "49",
