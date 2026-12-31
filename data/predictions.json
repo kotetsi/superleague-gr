@@ -340,5 +340,32 @@
   "a": "Volos NFC",
   "pick": "1",
   "score": "1-0"
+ },
+ "2027-01-10-asteras-tripolis-panathinaikos": {
+  "r": 16,
+  "date": "2027-01-10",
+  "time": "17:00",
+  "h": "Asteras Tripolis",
+  "a": "Panathinaikos",
+  "pick": "2",
+  "score": "0-1"
+ },
+ "2027-01-10-aris-paok": {
+  "r": 16,
+  "date": "2027-01-10",
+  "time": "19:30",
+  "h": "Aris",
+  "a": "PAOK",
+  "pick": "2",
+  "score": "0-1"
+ },
+ "2027-01-10-panaitolikos-kifisia": {
+  "r": 16,
+  "date": "2027-01-10",
+  "time": "19:30",
+  "h": "Panetolikos",
+  "a": "Kifisia",
+  "pick": "2",
+  "score": "0-1"
  }
 }
