@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2027-01-02",
  "teams": {
   "AEK": {
    "source": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
@@ -3971,7 +3971,7 @@
       },
       {
        "n": "Αθλέτικ Μπιλμπάο",
-       "en": "Athletic Club",
+       "en": "Athletic Bilbao",
        "from": "2018",
        "to": "2024",
        "loan": false
@@ -9002,7 +9002,7 @@
       },
       {
        "n": "Αθλέτικ Μπιλμπάο",
-       "en": "Athletic Club",
+       "en": "Athletic Bilbao",
        "from": "2019",
        "to": "2021",
        "loan": true
